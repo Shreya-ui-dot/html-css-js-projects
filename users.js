@@ -21,3 +21,4 @@ const users = [
         email: "amit@gmail.com"
     }
 ];
+export default users;

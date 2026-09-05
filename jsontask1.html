@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON file example</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <script>
+        const user=[{
+            id:1,
+            name:"Shreya",
+            age:22,
+            address:{
+                city:"Kolhapur",
+                state:"Maharashtra",
+                pin:416001
+            }
+        },
+    {
+            id:2,
+            name:"Rutuja",
+            age:25,
+            address:{
+                city:"Pune",
+                state:"Maharashtra",
+                pin:416001
+            }
+        },
+    {
+            id:3,
+            name:"Manasi",
+            age:23,
+            address:{
+                city:"Mumbai",
+                state:"Maharashtra",
+                pin:416001
+            }
+        } ]
+      
+    
+        let nm =user[0].name;
+        console.log("Hello",nm);
+        let p=user[0].address.pin;
+        console.log("Pin Code:",p);
+        const nameKey="name";
+        console.log("Name:",user[0][nameKey]);
+        console.log(JSON.stringify(user[0].address));
+
+        user.push({
+            id:4,
+            name:"Sai",
+            age:24,
+            address:{
+                city:"Nagpur",
+                state:"Maharashtra",
+                pin:416001
+            }
+        });
+        console.log(user);
+
+        user.pop(id=nameKey);
+        console.log(user);
+
+        user.push({
+            id:4,
+            name:"Sai",
+            age:24,
+            address:{
+                city:"Nagpur",
+                state:"Maharashtra",
+                pin:416001
+            }
+        });
+        console.log(user);
+
+        user.push({
+            id:5,
+            name:"Vaishnavi",
+            age:23,
+            address:{
+                city:"Nashik",
+                state:"Maharashtra",
+                pin:416001
+            }
+        });
+        console.log(user);
+
+        const fin=user.find(user => user.name==="Manasi");
+        console.log("Age of Manasi:", fin.age);
+
+        user.push({
+            id:6,
+            name:"Rutuja",
+            age:21,
+            address:{
+                city:"Ishwarur",
+                state:"Maharashtra",
+                pin:416001
+            }
+        });
+
+        const f2=user.find(user => user.name==="Rutuja");
+        console.log("Age of Rutuja:", f2.age);
+
+        const f3=user.filter(user => user.name==="Rutuja");
+        console.log("All Rutuja's:", f3);
+
+        const findage=f3.find(f3 => f3.age===21);
+        console.log("Rutuja with age 21:", findage);
+    </script>
+    
+
+</body>
+</html>

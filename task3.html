@@ -21,6 +21,7 @@
             let mobile = document.getElementById("mobile").value;
             // Validate mobile number
             let pattern = /^[6-9][0-9]{9}$/;
+            
             if (!pattern.test(mobile)) {
                 document.getElementById("message").innerHTML =
                     "Invalid mobile number";
