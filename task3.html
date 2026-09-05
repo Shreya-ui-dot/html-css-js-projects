@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>accepting mobile number and generating OTP</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <main>
+        <div class="align-center flex flex-col items-center justify-center h-screen gap-4">
+        <h2 class="text-3xl ">Mobile Number Validation</h2>
+    <label>Enter Mobile Number:</label>
+    <input type="text" id="mobile" maxlength="10" class="border border-gray-300 rounded py-2 px-4"> <br>
+    <button onclick="generateOTP()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Generate OTP</button>
+    <p id="message"></p>
+    <p id="otp"></p>
+    </div>
+    <script>
+        function generateOTP() {
+            let mobile = document.getElementById("mobile").value;
+            // Validate mobile number
+            let pattern = /^[6-9][0-9]{9}$/;
+            if (!pattern.test(mobile)) {
+                document.getElementById("message").innerHTML =
+                    "Invalid mobile number";
+                document.getElementById("otp").innerHTML = "";
+                return;
+            }
+            // Get last 4 digits
+            let otp = mobile.slice(-4);
+            document.getElementById("message").innerHTML =
+                "Mobile number is valid";
+            document.getElementById("otp").innerHTML =
+                "OTP: " + otp;
+        }
+    </script>
+  </main>
+</body>
+</html>
